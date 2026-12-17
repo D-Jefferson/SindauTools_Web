@@ -1,7 +1,7 @@
 const RENOVA_BASE = import.meta.env.VITE_RENOVA_BASE;
 
-export async function renovaLogin(cpf: string) {
-  const res = await fetch(`${RENOVA_BASE}/agendamentoonline/api/v1/auth/login`, {
+export async function renovaLogin(cpf: string, base = RENOVA_BASE) {
+  const res = await fetch(`${base}/agendamentoonline/api/v1/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ username: cpf, password: cpf }),

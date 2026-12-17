@@ -5,13 +5,14 @@ import "../../assets/global.css";
 import FotoBiometria from "../FotoBiometria/fotobiometria";
 import Matricula from "../Matricula/matricula";
 import Cfcs from "../Cfcs/cfcs";
+import Aulao from "../Aulao/aulao";
 import {ModalConfiguracoes} from "../../modals/configuracao";
 import { useDemo } from "../../context/demo";
 
 const ConsultaCandidato: React.FC = () => {
   const navigate = useNavigate();
   const [theme, setTheme] = useState(localStorage.getItem("sindautools-theme") || "dark");
-  const [pageMode, setPageMode] = useState<"matricula" | "fotobiometria" | "cfcs">("matricula");
+  const [pageMode, setPageMode] = useState<"matricula" | "fotobiometria" | "cfcs" | "aulao">("matricula");
   const [sliding, setSliding] = useState<"left" | "right" | null>(null);
   const [modalConfig, setModalConfig] = useState(false);
   const [cpfInput, setCpfInput] = useState("");
@@ -98,6 +99,13 @@ const ConsultaCandidato: React.FC = () => {
               <i className="fas fa-th"></i>
               <span>CFCs</span>
             </button>
+            <button
+              className={`st-mode-btn st-aulao-tab ${pageMode === "aulao" ? "active" : ""}`}
+              onClick={() => changeMode("aulao", "right")}
+            >
+              <i className="fas fa-video" aria-hidden="true"></i>
+              <span>Aulão</span>
+            </button>
           </div>
 
           <div className="st-header-actions">
@@ -153,6 +161,8 @@ const ConsultaCandidato: React.FC = () => {
           {pageMode === "fotobiometria" && <FotoBiometria />}
 
           {pageMode === "cfcs" && <Cfcs />}
+
+          {pageMode === "aulao" && <Aulao />}
 
         </div>
       </main>

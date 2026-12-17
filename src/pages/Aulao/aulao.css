@@ -1,0 +1,66 @@
+.aulao-page > .st-main-content {
+  overflow-y: auto;
+}
+
+.aulao-page .aulao-resultados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.aulao-turno {
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+}
+
+.aulao-turno h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.aulao-turno p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.aulao-agendamento {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.aulao-agendamento + .aulao-agendamento {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.aulao-agendamento a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.aulao-page .st-search-wrapper.is-results-mode {
+  display: flex;
+  flex: 0 0 auto;
+  height: auto;
+  padding: 1rem 0;
+}
+
+@media (max-width: 760px) {
+  .st-header:has(.st-aulao-tab) {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .st-header:has(.st-aulao-tab) .st-mode-switcher {
+    order: 1;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
